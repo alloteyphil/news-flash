@@ -1,0 +1,2 @@
+Generic single-database configuration for News Flash.
+Run migrations with: `alembic upgrade head`
