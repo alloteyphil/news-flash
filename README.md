@@ -16,8 +16,8 @@ not just *what*.
 | Phase | Scope | State |
 |-------|-------|-------|
 | 1 | Backend foundation, CRUD, scraper | In progress (this commit) |
-| 2 | Embeddings, clustering, summariser, digest API | Planned |
-| 3 | React + TanStack frontend | Planned |
+| 2 | Embeddings, clustering, summariser, digest API | In progress |
+| 3 | React + TanStack frontend | In progress |
 | 4 | Scheduler, history, deploy | Planned |
 
 ## Quickstart
@@ -38,10 +38,18 @@ python -m backend.seed_feeds
 uvicorn backend.main:app --reload
 ```
 
+Frontend + full-stack dev (pnpm):
+
+```bash
+pnpm install
+pnpm dev
+```
+
 Visit:
 
 - `http://localhost:8000/docs` for the auto-generated OpenAPI UI.
 - `http://localhost:8000/api/health` for a liveness probe.
+- `http://localhost:5173` for the frontend dashboard.
 
 Run the test suite (uses an in-memory SQLite — no Postgres required):
 

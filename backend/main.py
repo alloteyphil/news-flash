@@ -20,6 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import settings
 from backend.routers import articles, digest, feeds, topics
+from backend.scheduler import start_scheduler, stop_scheduler
 
 logging.basicConfig(
     level=settings.log_level.upper(),
@@ -32,7 +33,9 @@ logger = logging.getLogger("news_flash")
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Startup/shutdown hook. Logs lifecycle events for now."""
     logger.info("News Flash backend starting up")
+    start_scheduler()
     yield
+    stop_scheduler()
     logger.info("News Flash backend shutting down")
 
 

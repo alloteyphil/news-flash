@@ -99,3 +99,12 @@ class DigestGenerateResponse(BaseModel):
     clusters_total: int
     clusters_summarised: int
     summariser_mode: str
+
+
+class DigestHistoryResponse(BaseModel):
+    """Paginated digest history payload."""
+
+    items: list[DigestRead]
+    total: int
+    limit: int
+    offset: int

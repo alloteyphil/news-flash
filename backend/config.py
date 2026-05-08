@@ -70,6 +70,26 @@ class Settings(BaseSettings):
         default="claude-haiku-4-5",
         description="Anthropic model used when summariser mode is anthropic.",
     )
+    scheduler_enabled: bool = Field(
+        default=False,
+        description="Enable daily in-process digest generation scheduler.",
+    )
+    scheduler_timezone: str = Field(
+        default="UTC",
+        description="IANA timezone name used by APScheduler cron trigger.",
+    )
+    scheduler_hour: int = Field(
+        default=7,
+        ge=0,
+        le=23,
+        description="Hour-of-day for daily digest generation (24h clock).",
+    )
+    scheduler_minute: int = Field(
+        default=0,
+        ge=0,
+        le=59,
+        description="Minute-of-hour for daily digest generation.",
+    )
 
     @property
     def cors_origins_list(self) -> list[str]:

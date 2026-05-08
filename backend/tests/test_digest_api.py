@@ -97,3 +97,39 @@ def test_generate_digest_and_fetch_latest(
     assert digest["article_count"] == 3
     assert len(digest["items"]) == 1
     assert len(digest["items"][0]["bullets"]) == 3
+
+    history = client.get("/api/digest/history?limit=20&offset=0")
+    assert history.status_code == 200
+    history_body = history.json()
+    assert history_body["total"] == 1
+    assert history_body["limit"] == 20
+    assert history_body["offset"] == 0
+    assert len(history_body["items"]) == 1
+
+
+def test_digest_history_pagination(
+    client: TestClient,
+    db_session: Session,
+    monkeypatch,
+) -> None:
+    _seed_articles(db_session)
+    monkeypatch.setattr(
+        "backend.digest_service.ArticleEmbedder.embed_articles",
+        _fake_embed_articles,
+    )
+
+    assert client.post("/api/digest/generate").status_code == 200
+    assert client.post("/api/digest/generate").status_code == 200
+
+    first_page = client.get("/api/digest/history?limit=1&offset=0")
+    assert first_page.status_code == 200
+    first_payload = first_page.json()
+    assert first_payload["total"] == 2
+    assert len(first_payload["items"]) == 1
+
+    second_page = client.get("/api/digest/history?limit=1&offset=1")
+    assert second_page.status_code == 200
+    second_payload = second_page.json()
+    assert second_payload["total"] == 2
+    assert len(second_payload["items"]) == 1
+    assert first_payload["items"][0]["id"] != second_payload["items"][0]["id"]

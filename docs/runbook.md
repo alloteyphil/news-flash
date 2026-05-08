@@ -51,9 +51,21 @@ A short list of common failure modes and how to recover.
 
 - Confirm the backend process is actually running — Railway will pause
   free-tier services after inactivity.
+- Confirm scheduler is enabled in env:
+  - `SCHEDULER_ENABLED=true`
+  - valid `SCHEDULER_TIMEZONE`
+  - expected `SCHEDULER_HOUR` / `SCHEDULER_MINUTE`
+- On startup, verify logs include scheduler next-run timestamp.
 - The scheduler runs in-process, so a restart resets the next-run
   time. Manual generation via `POST /api/digest/generate` is always
   available as a fallback.
+
+## "Digest history endpoint looks empty"
+
+1. Run `POST /api/digest/generate` manually and confirm success.
+2. Check `GET /api/digest/latest` to ensure at least one digest exists.
+3. Check `GET /api/digest/history?limit=20&offset=0`; if still empty,
+   inspect DB rows in `digests` and `digest_items`.
 
 ## Emergency stops
 

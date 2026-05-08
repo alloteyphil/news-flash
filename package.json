@@ -1,0 +1,12 @@
+{
+  "name": "news-flash",
+  "private": true,
+  "scripts": {
+    "dev:backend": "zsh -lc 'source .venv/bin/activate && uvicorn backend.main:app --reload'",
+    "dev:frontend": "pnpm --filter frontend dev:host",
+    "dev": "concurrently -n backend,frontend -c blue,magenta \"pnpm dev:backend\" \"pnpm dev:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

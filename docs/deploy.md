@@ -18,6 +18,11 @@
 5. Set environment variables:
    - `DATABASE_URL` (auto-injected by the add-on).
    - `ANTHROPIC_API_KEY`.
+   - `SUMMARISER_MODE=anthropic`.
+   - `SCHEDULER_ENABLED=true`.
+   - `SCHEDULER_TIMEZONE=UTC` (or your local IANA timezone).
+   - `SCHEDULER_HOUR=7`.
+   - `SCHEDULER_MINUTE=0`.
    - `LOG_LEVEL=INFO`.
    - `CORS_ORIGINS=https://<your-vercel-domain>`.
 
@@ -25,6 +30,7 @@
 
 1. Project root: `frontend/`.
 2. Build command: `npm run build`.
+   (or `pnpm --filter frontend build` when using the workspace root)
 3. Output directory: `dist/`.
 4. Environment variables:
    - `VITE_API_BASE_URL=https://<your-railway-domain>`.
@@ -38,7 +44,8 @@
 3. Add an RSS feed.
 4. Trigger `POST /api/articles/scrape`.
 5. Trigger `POST /api/digest/generate` (Phase 2+).
-6. Open the dashboard URL and confirm the digest renders.
+6. Verify scheduler registration in logs (next run timestamp shown at startup).
+7. Open the dashboard URL and confirm the digest renders.
 
 ## Rollback
 

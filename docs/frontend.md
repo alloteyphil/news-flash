@@ -69,10 +69,9 @@ Layout fidelity is verified during Phase 3 with the
 ## Build & dev
 
 ```bash
-cd frontend
-npm install
-npm run dev    # vite dev server, default :5173
-npm run build  # production build
+pnpm install
+pnpm --filter frontend dev    # vite dev server, default :5173
+pnpm --filter frontend build  # production build
 ```
 
 The dev server proxies `/api/*` to the backend at `http://localhost:8000`

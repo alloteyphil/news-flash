@@ -5,6 +5,7 @@
 - Python 3.11 or newer
 - PostgreSQL 14+ (for running the API against a real database)
 - Node.js 20+ (Phase 3, frontend)
+- pnpm 10+ (workspace scripts + frontend package management)
 
 ## Local setup
 
@@ -31,6 +32,28 @@ Run the API:
 
 ```bash
 uvicorn backend.main:app --reload
+```
+
+## Frontend setup (Phase 3)
+
+Install workspace dependencies and run both apps:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+This starts:
+
+- backend on `http://127.0.0.1:8000`
+- frontend (Vite) on `http://localhost:5173`
+
+Frontend-only commands:
+
+```bash
+pnpm --filter frontend dev
+pnpm --filter frontend lint
+pnpm --filter frontend build
 ```
 
 ## Running tests
@@ -83,3 +106,5 @@ Tests live under [`backend/tests/`](../backend/tests). Cover at minimum:
   `pyproject.toml`.
 - VS Code / Cursor users: select the `.venv` interpreter so imports
   resolve correctly.
+- Frontend uses pnpm workspace scripts from repo root (`pnpm dev`,
+  `pnpm --filter frontend ...`).

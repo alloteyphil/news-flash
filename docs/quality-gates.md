@@ -114,3 +114,34 @@ Date: 2026-05-08.
 - Default summariser mode is `mock` for safe local development.
 - Anthropic mode is available behind configuration and fails fast when
   `ANTHROPIC_API_KEY` is missing.
+
+## Phase 4 — Operations hardening
+
+Date: 2026-05-08.
+
+### Scope delivered
+
+- Added in-process APScheduler integration:
+  [`backend/scheduler.py`](../backend/scheduler.py).
+- Wired scheduler startup/shutdown through FastAPI lifespan:
+  [`backend/main.py`](../backend/main.py).
+- Added digest history API:
+  `GET /api/digest/history` via
+  [`backend/routers/digest.py`](../backend/routers/digest.py) and
+  [`backend/digest_service.py`](../backend/digest_service.py).
+- Added scheduler runtime settings in
+  [`backend/config.py`](../backend/config.py) and [`.env.example`](../.env.example).
+
+### Test coverage
+
+- Digest history pagination and edge cases:
+  [`backend/tests/test_digest_api.py`](../backend/tests/test_digest_api.py).
+- Scheduler startup controls and scheduled run behavior:
+  [`backend/tests/test_scheduler.py`](../backend/tests/test_scheduler.py).
+
+### Acceptance checks
+
+- [x] Scheduler can be disabled/enabled via configuration.
+- [x] Scheduler registers exactly one daily digest job per process.
+- [x] Digest history endpoint returns paginated results (`limit`, `offset`, `total`).
+- [x] Existing digest generation/latest endpoints remain functional.

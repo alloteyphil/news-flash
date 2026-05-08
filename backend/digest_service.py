@@ -6,7 +6,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
 from backend.config import Settings, settings
@@ -89,6 +89,26 @@ def get_latest_digest(db: Session) -> Digest | None:
         .limit(1)
     )
     return db.scalars(stmt).first()
+
+
+def get_digest_history(
+    db: Session,
+    *,
+    limit: int,
+    offset: int,
+) -> tuple[list[Digest], int]:
+    """Return paginated digest history and total row count."""
+    total_stmt = select(func.count(Digest.id))
+    total = int(db.scalar(total_stmt) or 0)
+    history_stmt = (
+        select(Digest)
+        .options(joinedload(Digest.items))
+        .order_by(Digest.generated_at.desc(), Digest.id.desc())
+        .offset(offset)
+        .limit(limit)
+    )
+    digests = db.scalars(history_stmt).unique().all()
+    return digests, total
 
 
 def parse_bullets(raw_bullets: str) -> list[str]:

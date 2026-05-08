@@ -171,3 +171,27 @@ GET /api/digest/latest
 Returns the most recent persisted digest.
 
 - `404 Not Found` if no digest has been generated yet.
+
+### Digest history
+
+```http
+GET /api/digest/history?limit=20&offset=0
+```
+
+Returns paginated digests, newest first:
+
+```json
+{
+  "items": [
+    {
+      "id": 2,
+      "generated_at": "2026-05-09T07:00:00Z",
+      "article_count": 95,
+      "items": []
+    }
+  ],
+  "total": 8,
+  "limit": 20,
+  "offset": 0
+}
+```

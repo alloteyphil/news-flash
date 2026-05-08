@@ -2,13 +2,23 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
-from backend.digest_service import generate_digest, get_latest_digest, parse_bullets
+from backend.digest_service import (
+    generate_digest,
+    get_digest_history,
+    get_latest_digest,
+    parse_bullets,
+)
 from backend.models import Digest
-from backend.schemas import DigestGenerateResponse, DigestItemRead, DigestRead
+from backend.schemas import (
+    DigestGenerateResponse,
+    DigestHistoryResponse,
+    DigestItemRead,
+    DigestRead,
+)
 
 router = APIRouter(prefix="/api/digest", tags=["digest"])
 
@@ -36,6 +46,22 @@ def latest_digest(db: Session = Depends(get_db)) -> DigestRead:
     if digest is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No digest found")
     return _digest_to_read(digest)
+
+
+@router.get("/history", response_model=DigestHistoryResponse)
+def digest_history(
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    db: Session = Depends(get_db),
+) -> DigestHistoryResponse:
+    """Return paginated digest history, newest first."""
+    digests, total = get_digest_history(db, limit=limit, offset=offset)
+    return DigestHistoryResponse(
+        items=[_digest_to_read(digest) for digest in digests],
+        total=total,
+        limit=limit,
+        offset=offset,
+    )
 
 
 def _digest_to_read(digest: Digest) -> DigestRead:
