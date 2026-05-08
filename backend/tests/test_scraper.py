@@ -68,3 +68,23 @@ def test_persist_entries_deduplicates(db_session: Session) -> None:
     assert skipped2 == 2
 
     assert len(crud.list_articles(db_session, feed_id=feed.id)) == 2
+
+
+def test_persist_entries_skips_duplicate_urls_within_same_batch(
+    db_session: Session,
+) -> None:
+    topic = Topic(name="Finance")
+    db_session.add(topic)
+    db_session.flush()
+    feed = Feed(topic_id=topic.id, url="https://example.com/finance.xml")
+    db_session.add(feed)
+    db_session.commit()
+
+    entries = scraper.parse_feed_bytes(SAMPLE_RSS)
+    duplicate_batch = [entries[0], entries[1], entries[0]]
+
+    ingested, skipped = scraper.persist_entries(db_session, feed, duplicate_batch)
+
+    assert ingested == 2
+    assert skipped == 1
+    assert len(crud.list_articles(db_session, feed_id=feed.id)) == 2

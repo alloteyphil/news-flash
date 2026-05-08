@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.orm import Session
 
 from backend import crud
@@ -28,10 +28,15 @@ def create_topic(payload: TopicCreate, db: Session = Depends(get_db)) -> TopicRe
     return TopicRead.model_validate(topic)
 
 
-@router.delete("/{topic_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_topic(topic_id: int, db: Session = Depends(get_db)) -> None:
+@router.delete(
+    "/{topic_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    response_class=Response,
+)
+def delete_topic(topic_id: int, db: Session = Depends(get_db)) -> Response:
     """Delete a topic and cascade delete feeds + articles."""
     try:
         crud.delete_topic(db, topic_id)
     except crud.NotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

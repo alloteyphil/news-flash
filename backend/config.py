@@ -9,6 +9,7 @@ instance, which keeps env access in one place and avoids scattered
 from __future__ import annotations
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -39,6 +40,35 @@ class Settings(BaseSettings):
     cors_origins: str = Field(
         default="http://localhost:5173",
         description="Comma-separated CORS origins allowed to call the API.",
+    )
+    embedding_model_name: str = Field(
+        default="all-MiniLM-L6-v2",
+        description="SentenceTransformers model used to embed article text.",
+    )
+    clustering_similarity_threshold: float = Field(
+        default=0.6,
+        ge=0.0,
+        le=1.0,
+        description="Cosine similarity threshold used by greedy clustering.",
+    )
+    digest_min_cluster_size: int = Field(
+        default=2,
+        ge=1,
+        description="Minimum cluster size required to emit a digest item.",
+    )
+    digest_article_limit: int = Field(
+        default=200,
+        ge=1,
+        le=1000,
+        description="Maximum number of recent articles considered per digest run.",
+    )
+    summariser_mode: Literal["mock", "anthropic"] = Field(
+        default="mock",
+        description="Summariser provider mode for digest generation.",
+    )
+    anthropic_model: str = Field(
+        default="claude-haiku-4-5",
+        description="Anthropic model used when summariser mode is anthropic.",
     )
 
     @property

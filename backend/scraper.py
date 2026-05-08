@@ -122,8 +122,11 @@ def persist_entries(
     """Persist new entries for ``feed``. Returns ``(ingested, skipped)``."""
     ingested = 0
     skipped = 0
+    # Track URLs accepted in this batch so duplicate links inside a single
+    # feed payload do not hit the DB unique constraint at commit time.
+    seen_urls: set[str] = set()
     for entry in entries:
-        if crud.article_exists(db, entry.url):
+        if entry.url in seen_urls or crud.article_exists(db, entry.url):
             skipped += 1
             continue
         article = Article(
@@ -136,6 +139,7 @@ def persist_entries(
             published_at=entry.published_at,
         )
         db.add(article)
+        seen_urls.add(entry.url)
         ingested += 1
 
     if ingested:

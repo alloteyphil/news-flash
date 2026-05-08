@@ -82,3 +82,35 @@ Test run: `pytest` -> `10 passed`.
 
 Phase 1 is **merge-ready**. Proceed to Phase 2 when explicitly
 authorised.
+
+## Phase 2 — Foundations (embedding, clustering, digest API)
+
+Date: 2026-05-08.
+
+### Scope delivered
+
+- Added embedding + greedy clustering foundation in
+  [`backend/embeddings.py`](../backend/embeddings.py).
+- Added summariser abstraction with `mock` / `anthropic` providers in
+  [`backend/summariser.py`](../backend/summariser.py).
+- Added digest orchestration + persistence in
+  [`backend/digest_service.py`](../backend/digest_service.py).
+- Added digest endpoints:
+  - `POST /api/digest/generate`
+  - `GET /api/digest/latest`
+  via [`backend/routers/digest.py`](../backend/routers/digest.py).
+
+### Test coverage
+
+- Clustering behavior and determinism:
+  [`backend/tests/test_embeddings.py`](../backend/tests/test_embeddings.py)
+- Summariser mode/validation behavior:
+  [`backend/tests/test_summariser.py`](../backend/tests/test_summariser.py)
+- Digest API happy path and empty path:
+  [`backend/tests/test_digest_api.py`](../backend/tests/test_digest_api.py)
+
+### Notes
+
+- Default summariser mode is `mock` for safe local development.
+- Anthropic mode is available behind configuration and fails fast when
+  `ANTHROPIC_API_KEY` is missing.

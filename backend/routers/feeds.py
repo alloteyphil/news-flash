@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from backend import crud
@@ -38,10 +38,15 @@ def create_feed(payload: FeedCreate, db: Session = Depends(get_db)) -> FeedRead:
     return FeedRead.model_validate(feed)
 
 
-@router.delete("/{feed_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_feed(feed_id: int, db: Session = Depends(get_db)) -> None:
+@router.delete(
+    "/{feed_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    response_class=Response,
+)
+def delete_feed(feed_id: int, db: Session = Depends(get_db)) -> Response:
     """Delete a feed and its articles."""
     try:
         crud.delete_feed(db, feed_id)
     except crud.NotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

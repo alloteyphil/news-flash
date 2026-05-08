@@ -19,7 +19,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import settings
-from backend.routers import articles, feeds, topics
+from backend.routers import articles, digest, feeds, topics
 
 logging.basicConfig(
     level=settings.log_level.upper(),
@@ -61,3 +61,4 @@ def health() -> dict[str, str]:
 app.include_router(topics.router)
 app.include_router(feeds.router)
 app.include_router(articles.router)
+app.include_router(digest.router)

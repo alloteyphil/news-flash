@@ -121,10 +121,53 @@ Triggers ingestion across every configured feed. Returns:
 
 `articles_skipped` counts duplicates that were already stored by URL.
 
-## Phase 2 endpoints (planned)
+## Digest (Phase 2)
 
-| Method | Path | Purpose |
-|--------|------|---------|
-| `GET`  | `/api/digest/latest` | Most recent digest. |
-| `GET`  | `/api/digest/history` | Paginated digest history. |
-| `POST` | `/api/digest/generate` | Manually trigger ingest -> embed -> cluster -> summarise -> persist. |
+### Generate digest
+
+```http
+POST /api/digest/generate
+```
+
+Generates a digest from recent articles using the configured summariser
+mode (`mock` or `anthropic`). Returns generation stats plus the persisted
+digest when successful:
+
+```json
+{
+  "digest": {
+    "id": 1,
+    "generated_at": "2026-05-08T14:20:00Z",
+    "article_count": 120,
+    "items": [
+      {
+        "id": 1,
+        "topic_id": 1,
+        "headline": "AI infrastructure spend accelerates across cloud providers",
+        "bullets": [
+          "Cloud providers reported strong AI-related capex guidance.",
+          "Enterprise demand focused on inference workloads in production.",
+          "Analysts flagged power constraints as a medium-term bottleneck."
+        ],
+        "cluster_size": 8
+      }
+    ]
+  },
+  "articles_considered": 120,
+  "clusters_total": 24,
+  "clusters_summarised": 9,
+  "summariser_mode": "mock"
+}
+```
+
+- `400 Bad Request` when summariser mode is `anthropic` but API key is missing.
+
+### Latest digest
+
+```http
+GET /api/digest/latest
+```
+
+Returns the most recent persisted digest.
+
+- `404 Not Found` if no digest has been generated yet.

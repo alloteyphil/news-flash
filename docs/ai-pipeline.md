@@ -1,9 +1,11 @@
 # AI pipeline (Phase 2+)
 
 This document is a learning-first walkthrough of how News Flash turns
-raw articles into a digest. None of this code exists yet — it is the
-contract Phase 2 will implement, written here so the design is clear
-before code is written.
+raw articles into a digest. Phase 2 foundations now exist in code
+(`backend/embeddings.py`, `backend/summariser.py`,
+`backend/digest_service.py`, `backend/routers/digest.py`) with a
+mock/Anthropic summariser toggle. The sections below describe the
+current approach plus future extensions.
 
 ## End-to-end flow
 

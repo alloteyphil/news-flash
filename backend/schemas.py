@@ -70,3 +70,32 @@ class ScrapeResult(BaseModel):
     feeds_processed: int
     articles_ingested: int
     articles_skipped: int
+
+
+class DigestItemRead(BaseModel):
+    """Digest item returned by Phase 2 APIs."""
+
+    id: int
+    topic_id: int | None
+    headline: str
+    bullets: list[str]
+    cluster_size: int
+
+
+class DigestRead(BaseModel):
+    """Persisted digest with cluster summaries."""
+
+    id: int
+    generated_at: datetime
+    article_count: int
+    items: list[DigestItemRead]
+
+
+class DigestGenerateResponse(BaseModel):
+    """Result of a manual digest generation run."""
+
+    digest: DigestRead | None
+    articles_considered: int
+    clusters_total: int
+    clusters_summarised: int
+    summariser_mode: str

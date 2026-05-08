@@ -32,8 +32,8 @@ flowchart LR
 | [`backend/seed_feeds.py`](../backend/seed_feeds.py) | Idempotent local seed data. |
 | [`backend/routers/`](../backend/routers) | Thin FastAPI route handlers. |
 | [`backend/main.py`](../backend/main.py) | App entrypoint, CORS, router wiring, lifespan. |
-| [`backend/embeddings.py`](../backend/embeddings.py) | Phase 2 — vector embeddings + clustering. |
-| [`backend/summariser.py`](../backend/summariser.py) | Phase 2 — Anthropic structured-output summariser. |
+| [`backend/embeddings.py`](../backend/embeddings.py) | Phase 2 — vector embeddings + greedy clustering. |
+| [`backend/summariser.py`](../backend/summariser.py) | Phase 2 — mock/Anthropic structured-output summariser. |
 | [`backend/scheduler.py`](../backend/scheduler.py) | Phase 4 — APScheduler daily job. |
 
 ## Why this shape
